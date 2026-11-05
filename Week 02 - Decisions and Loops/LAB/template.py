@@ -19,23 +19,26 @@ Delete these instructions as you replace them with your code.
 #    - the second is a NUMBER (use float(), not int())
 #    - the third  is a NUMBER (use float(), not int())
 
-label = ""      # replace with an input() call
-value = 0.0     # replace with an input() call, converted with float()
-limit = 0.0     # replace with an input() call, converted with float()
+
+label = input("Enter label: ")
+value = float(input("Enter value: "))
+limit = float(input("Enter limit: "))
 
 
 # ================================================================== PROCESS
 # 2. Work out the difference and the percentage.       [Typical and above]
 
-difference = 0.0   # replace with your calculation
-percent = 0.0       # replace with your calculation
-# 3. Decide a status and store it in a variable called status.
-#
-#    Threshold : if / else        -> "OVER LIMIT" or "OK"
-#    Typical   : if / elif / else -> "OVER LIMIT" (100% or more),
-#                                     "WARNING" (90% or more), otherwise "OK"
+difference = value - limit
+percent = (value / limit) * 100
 
-status = ""   # replace with your if / else (or if / elif / else)
+# 3. Decide a status and store it in a variable called status.
+
+if percent >= 100:
+    status = "OVER LIMIT"
+elif percent >= 90:
+    status = "WARNING"
+else:
+    status = "OK"
 
 
 # =================================================================== OUTPUT
@@ -48,14 +51,47 @@ status = ""   # replace with your if / else (or if / elif / else)
 #                Keep count of how many came back OVER LIMIT and print that
 #                once, after the loop ends.
 
-print()
-print("=" * 34)
-print(f"  RECORD CHECK  -  {label}")
-print("=" * 34)
 
-# your report lines go here
+over_limit_count = 0
 
-print("=" * 34)
+while True:
+    # INPUT
+    label = input("Enter label (or quit): ")
+
+    if label.lower() == "quit":
+        break
+
+    value = float(input("Enter value: "))
+    limit = float(input("Enter limit: "))
+
+    # PROCESS
+    difference = value - limit
+    percent = (value / limit) * 100
+
+    if percent >= 100:
+        status = "OVER LIMIT"
+        over_limit_count += 1
+    elif percent >= 90:
+        status = "WARNING"
+    else:
+        status = "OK"
+
+    # OUTPUT
+    print()
+    print("=" * 34)
+    print(f" RECORD CHECK - {label}")
+    print("=" * 34)
+
+    print(f"Label:      {label}")
+    print(f"Value:      {value}")
+    print(f"Limit:      {limit}")
+    print(f"Status:     {status}")
+    print(f"Difference: {difference:>10.2f}")
+    print(f"Percent:    {percent:>10.2f}%")
+
+    print("=" * 34)
+
+print(f"Total OVER LIMIT records: {over_limit_count}")
 
 
 # ==========================================================================
