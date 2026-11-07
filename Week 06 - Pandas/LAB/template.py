@@ -19,8 +19,9 @@ import pandas as pd
 #    plus at least 5 data rows: label,value,limit (or your lane's own field
 #    names - same shape, different words).
 
-df = None   # replace with pd.read_csv("your_file.csv")
+import pandas as pd
 
+df = pd.read_csv("my_records.csv")
 
 # ================================================================= PROCESS
 # 2. Add a "percent" column: (value / limit) * 100.
@@ -28,8 +29,13 @@ df = None   # replace with pd.read_csv("your_file.csv")
 #    Typical and above: also add a "status" column using .apply() with a
 #    lambda - "OVER LIMIT" (100%+), "WARNING" (90%+), otherwise "OK".
 
-# your column(s) go here
+# Calculate percentage
+df["percent"] = (df["value"] / df["limit"]) * 100
 
+# Create status column
+df["status"] = df["percent"].apply(
+    lambda x: "OVER LIMIT" if x >= 100 else "WARNING" if x >= 90 else "OK"
+)
 
 # ================================================================== OUTPUT
 # 3. Print the DataFrame.
@@ -42,6 +48,33 @@ df = None   # replace with pd.read_csv("your_file.csv")
 #                one bar chart of the counts per status.
 
 print(df)
+
+
+# 3. OUTPUT
+
+# Threshold - Print the full DataFrame
+print(df)
+
+# Typical - Show only records that are not OK
+print(df[df["status"] != "OK"])
+
+# Excellent - Count records in each status group
+counts = df.groupby("status").size()
+print(counts)
+
+# Save the full DataFrame to a CSV file
+df.to_csv("processed_records.csv", index=False)
+
+# Create and save a bar chart
+import matplotlib.pyplot as plt
+
+counts.plot(kind="bar")
+plt.title("Records by Status")
+plt.xlabel("Status")
+plt.ylabel("Number of Records")
+plt.tight_layout()
+plt.savefig("status_counts.png")
+plt.show()
 
 
 # ==========================================================================

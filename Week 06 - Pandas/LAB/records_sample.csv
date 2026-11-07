@@ -1,7 +1,7 @@
-label,value,limit
-R-001,87,100
-R-002,120,100
-R-003,45,100
-R-004,93,100
-R-005,101,100
-R-006,60,100
+percent,status
+87.0,OK
+120.0,OverLimit
+45.0,OK
+93.0,WARNING
+101.0,OverLimit
+60.0,OK
