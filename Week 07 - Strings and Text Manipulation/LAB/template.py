@@ -21,7 +21,34 @@ Delete these instructions as you replace them with your code.
 #    (e.g. OVER LIMIT / WARNING / OK, or FLAGGED / OK). Give both a
 #    one-line docstring.
 
-# your function(s) go here
+
+def parse_line(raw_line):
+    """Convert a messy server record into a dictionary."""
+    line = raw_line.strip()
+    hostname_part, rest = line.split(",", 1)
+    hostname = hostname_part.strip().lower()
+
+    fields = {}
+
+    for piece in rest.split(","):
+        key, value = piece.split("=", 1)
+        fields[key.strip().lower()] = float(value.strip())
+
+    return {
+        "hostname": hostname,
+        "used": fields["used"],
+        "total": fields["total"]
+    }
+
+
+def status_of(percent):
+    """Return the status based on usage percentage."""
+    if percent >= 100:
+        return "OVER LIMIT"
+    elif percent >= 90:
+        return "WARNING"
+    else:
+        return "OK"
 
 
 # ====================================================================== INPUT
@@ -35,7 +62,14 @@ Delete these instructions as you replace them with your code.
 #    Excellent: save these lines to a file and load them with open() /
 #    a for loop over the file, instead of writing them directly here.
 
-raw_records = []   # replace with your code
+
+raw_records = [
+    " Srv-01 , used=87 , total=100 ",
+    "SRV-02,USED=120,TOTAL=100",
+    " srv-03, used=45,total=100 ",
+    "Srv-04 , USED=93 , total=100",
+    " SRV-05, used=101, TOTAL=100 "
+]
 
 
 # =============================================================== PROCESS + OUTPUT
@@ -46,8 +80,22 @@ raw_records = []   # replace with your code
 #    Excellent : print a one-line summary at the end - how many records,
 #                how many flagged.
 
+over_limit_count = 0
+
 for raw_record in raw_records:
-    pass   # replace with your code
+    record = parse_line(raw_record)
+
+    percent = (record["used"] / record["total"]) * 100
+    status = status_of(percent)
+
+    print(record, "Status:", status)
+
+    if status == "OVER LIMIT":
+        over_limit_count += 1
+
+print(f"Total records: {len(raw_records)}")
+print(f"OVER LIMIT records: {over_limit_count}")
+
 
 
 # ==========================================================================
